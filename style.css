@@ -261,3 +261,9 @@ header #mainnav a:hover,header .seg .btn:not(.on):hover,.wrap>header>button:hove
   .wrap>header .seg{padding:4px;border-radius:12px}
   .wrap>header .seg .btn{padding:8px 13px;font-size:clamp(13px,1.05vw,15px)}
 }
+
+/* breathing room between the theme and bell buttons */
+@media(min-width:861px){
+  .wrap>header{gap:14px}
+  header>button+button,header>:not(.seg)>button+button{margin-left:10px!important}
+}
