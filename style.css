@@ -254,10 +254,10 @@ table{border-collapse:collapse;width:100%;max-width:480px;font-size:15px}td{padd
 header #mainnav a,header .seg .btn,header button{transition:color .2s}
 header #mainnav a:hover,header .seg .btn:not(.on):hover,.wrap>header>button:hover{color:var(--acc);background:transparent}
 @media(min-width:861px){
-  .wrap>header{display:flex;align-items:center;gap:10px;max-width:1120px;margin:0 auto;padding:8px 0}
-  .wrap>header .logo{font-size:22px}
-  .wrap>header #mainnav{flex:1;display:flex;justify-content:space-evenly;margin:0 24px}
-  .wrap>header #mainnav a{font-weight:500;font-size:14px;padding:6px 8px}
-  .wrap>header .seg{padding:2px;border-radius:10px}
-  .wrap>header .seg .btn{padding:5px 10px;font-size:12px}
+  .wrap>header{display:flex;align-items:center;gap:10px;padding:14px 0}
+  .wrap>header .logo{font-size:clamp(24px,2vw,30px)}
+  .wrap>header #mainnav{flex:1;display:flex;justify-content:space-evenly;margin:0 clamp(8px,3vw,48px)}
+  .wrap>header #mainnav a{font-weight:500;font-size:clamp(14px,1.25vw,18px);padding:8px}
+  .wrap>header .seg{padding:4px;border-radius:12px}
+  .wrap>header .seg .btn{padding:8px 13px;font-size:clamp(13px,1.05vw,15px)}
 }
