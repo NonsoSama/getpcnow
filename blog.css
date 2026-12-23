@@ -93,3 +93,12 @@
 }
 @media(max-width:760px){.bgrid{grid-template-columns:1fr 1fr}}
 @media(max-width:480px){.bgrid{grid-template-columns:1fr}}
+
+/* processor name diagram: class "on" highlights the part being discussed */
+.prose .cpu{display:flex;justify-content:center;align-items:flex-start;gap:1.2vw;background:#f1f1f1;border:1px solid #ddd;border-radius:14px;padding:14px 8px 10px;margin:0 0 18px;font-size:clamp(14px,4vw,28px)}
+.prose .cpu span{display:flex;flex-direction:column;align-items:center;gap:6px}
+.prose .cpu b{display:block;white-space:nowrap;font-weight:700;line-height:1;padding:.35em .28em;border-radius:8px;background:#ddd;color:#111!important}
+.prose .cpu small{font-size:clamp(9px,2.4vw,13px);line-height:1.2;color:#555!important}
+.prose .cpu i{font-style:normal;line-height:1;padding-top:.35em;color:#111!important}
+.prose .cpu .on b{background:#2eb34a}
+.prose .cpu .on small{color:#111!important;font-weight:700}
