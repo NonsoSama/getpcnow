@@ -30,7 +30,18 @@
   '<a class="go" href="/tips">Buying checklist</a>'+
   '<button class="x" type="button" aria-label="Close disclaimer"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
  document.body.appendChild(el);document.body.classList.add("gpnd-on");
- function size(){document.body.style.setProperty("--gpnd-h",el.offsetHeight+"px")}
- size();window.addEventListener("resize",size);
- el.querySelector(".x").onclick=function(){el.remove();document.body.classList.remove("gpnd-on");window.removeEventListener("resize",size);try{sessionStorage.setItem(KEY,"1")}catch(e){}};
+ var moved=[];
+ function reset(){moved.forEach(function(m){m[0].style.bottom=m[1]});moved=[]}
+ /* Lift any small floating button in the bottom-left corner (the snow button) above the banner. */
+ function lift(){
+  reset();
+  var left=(window.innerWidth-el.offsetWidth)/2;
+  [].forEach.call(document.body.getElementsByTagName("*"),function(n){
+   if(n===el||el.contains(n)||getComputedStyle(n).position!=="fixed")return;
+   var r=n.getBoundingClientRect();
+   if(!r.width||r.width>90||r.height>90||r.left>window.innerWidth/4||r.right<=left||r.bottom<window.innerHeight-140)return;
+   moved.push([n,n.style.bottom]);n.style.top="auto";n.style.bottom=(el.offsetHeight+28)+"px"})}
+ function size(){document.body.style.setProperty("--gpnd-h",el.offsetHeight+"px");lift()}
+ size();window.addEventListener("resize",size);setTimeout(lift,800);setTimeout(lift,2500);
+ el.querySelector(".x").onclick=function(){reset();el.remove();document.body.classList.remove("gpnd-on");window.removeEventListener("resize",size);try{sessionStorage.setItem(KEY,"1")}catch(e){}};
 })();
