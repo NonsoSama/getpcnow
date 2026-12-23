@@ -15,6 +15,10 @@ function pt(p){var r=p.pr||{};if(st.cur==="GH")return r.GH?r.GH/RATE:(r.NG||p.t)
 function hist(){P.forEach(function(p,i){var h=[],t=pt(p),v=t,x=i*7+3;for(var k=0;k<12;k++){h.unshift(Math.round(v/1000)*1000);x=(x*9301+49297)%233280;v=v*(1+((x/233280)-0.42)*0.05)}
  p.h=h;p.avg=h.reduce(function(a,b){return a+b},0)/12;p.deal=t<=p.avg*0.95;p.chg=(t-h[7])/h[7]})}
 var st={cur:"GH",cond:"All",bud:0,sort:"low"},open={},cat=null,moreOpen=false,lastCat=null,prevUse=null;
+/* Country: the visitor's own choice first, then their location, then Ghana. */
+var picked=null;try{picked=localStorage.getItem("country")}catch(e){}
+if(picked!=="NG"&&picked!=="GH")picked=null;
+st.cur=picked||(Intl.DateTimeFormat().resolvedOptions().timeZone==="Africa/Lagos"?"NG":"GH");
 hist();
 var $=function(i){return document.getElementById(i)};
 /* Hover note on every Buy on Jiji button (Ghana and Nigeria). Change the words here. */
@@ -253,7 +257,10 @@ document.addEventListener("click",function(e){
 window.addEventListener("popstate",function(){route();window.scrollTo(0,0)});
 /* old links like getpcnow.shop/#/laptop/x or /#/post/x still work: turn them into the new address */
 (function(){var m=location.hash.match(/^#\/(.*)$/);if(m)history.replaceState(null,"","/"+m[1].replace(/^post\//,"blog/"))})();
-["NG","GH"].forEach(function(k){$(k).onclick=function(){if(st.cur!==k)st.bud=0;st.cur=k;hist();route()}});
+["NG","GH"].forEach(function(k){$(k).onclick=function(){picked=k;try{localStorage.setItem("country",k)}catch(e){}setCountry(k)}});
+function setCountry(k){if(st.cur!==k)st.bud=0;st.cur=k;hist();route()}
+/* First-time visitors: check the country online and switch if the first guess was wrong. */
+if(!picked)fetch("https://api.country.is/").then(function(r){return r.json()}).then(function(d){var k=d.country;if(!picked&&(k==="NG"||k==="GH")&&k!==st.cur)setCountry(k)}).catch(function(){});
 function footer(){
  var q=[["Home","/"],["All laptops","/all"],["Buying used","/tips"]],
  d=DEALS.map(function(c){return[c[1],"/"+c[0]]});
