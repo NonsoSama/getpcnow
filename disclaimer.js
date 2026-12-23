@@ -14,7 +14,7 @@
  "#gpnd .x:hover{background:rgba(255,255,255,.32)}"+
  "#gpnd a:focus-visible,#gpnd button:focus-visible{outline:3px solid #ffd45b;outline-offset:2px}"+
  "body.gpnd-on{padding-bottom:calc(var(--gpnd-h,0px) + 24px)}"+
- "body.gpnd-on .to-top,body.gpnd-on #toast{bottom:calc(var(--gpnd-h,0px) + 28px)}"+
+ "body.gpnd-on.gpnd-tight .to-top,body.gpnd-on #toast{bottom:calc(var(--gpnd-h,0px) + 28px)}"+
  "@keyframes gpnd-in{from{opacity:0;transform:translate(-50%,24px)}to{opacity:1;transform:translate(-50%,0)}}"+
  "@media (max-width:760px){#gpnd{flex-direction:column;align-items:flex-start;gap:10px;padding:14px 16px}#gpnd .art{display:none}#gpnd h2{font-size:17px;padding-right:38px}#gpnd p{font-size:13px}#gpnd .go{padding:8px 12px;font-size:13px}}"+
  "@media (prefers-reduced-motion:reduce){#gpnd{animation:none}}";
@@ -35,7 +35,9 @@
  /* Lift any small floating button in the bottom-left corner (the snow button) above the banner. */
  function lift(){
   reset();
-  var left=(window.innerWidth-el.offsetWidth)/2;
+  var left=(window.innerWidth-el.offsetWidth)/2,tight=left<68; /* true when the banner reaches the corner buttons */
+  document.body.classList.toggle("gpnd-tight",tight);
+  if(!tight)return;
   [].forEach.call(document.body.getElementsByTagName("*"),function(n){
    if(n===el||el.contains(n)||getComputedStyle(n).position!=="fixed")return;
    var r=n.getBoundingClientRect();
@@ -43,5 +45,5 @@
    moved.push([n,n.style.bottom]);n.style.top="auto";n.style.bottom=(el.offsetHeight+28)+"px"})}
  function size(){document.body.style.setProperty("--gpnd-h",el.offsetHeight+"px");lift()}
  size();window.addEventListener("resize",size);setTimeout(lift,800);setTimeout(lift,2500);
- el.querySelector(".x").onclick=function(){reset();el.remove();document.body.classList.remove("gpnd-on");window.removeEventListener("resize",size);try{sessionStorage.setItem(KEY,"1")}catch(e){}};
+ el.querySelector(".x").onclick=function(){reset();el.remove();document.body.classList.remove("gpnd-on","gpnd-tight");window.removeEventListener("resize",size);try{sessionStorage.setItem(KEY,"1")}catch(e){}};
 })();
